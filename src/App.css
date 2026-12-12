@@ -1,0 +1,22 @@
+html {
+  scroll-padding-top: var(--space-md);
+}
+
+body {
+  min-width: 320px;
+  overflow-wrap: break-word;
+}
+
+/* Навигация */
+.site-header__inner {
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.site-nav__list {
+  gap: 0 var(--space-md);
+}
+
+.site-nav__link {
+  padding-block: 10px;
+}
+

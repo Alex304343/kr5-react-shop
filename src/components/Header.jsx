@@ -1,0 +1,38 @@
+import { Link, NavLink } from 'react-router-dom';
+
+// Пункты меню
+const links = [
+  ['/', 'Главная'],
+  ['/catalog', 'Каталог'],
+  ['/order', 'Заявка'],
+];
+
+function Header() {
+  return (
+    <header className="site-header">
+      <div className="site-header__inner container">
+        <Link className="site-header__logo" to="/">
+          <img className="site-header__logo-mark" src="/images/logo.svg" alt="" width="36" height="21" />
+          Верстак
+        </Link>
+        <nav className="site-nav" aria-label="Основная навигация">
+          <ul className="site-nav__list">
+            {links.map(([to, text]) => (
+              <li className="site-nav__item" key={to}>
+                <NavLink
+                  to={to}
+                  end={to === '/'}
+                  className={({ isActive }) => 'site-nav__link' + (isActive ? ' site-nav__link--active' : '')}
+                >
+                  {text}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export default Header;
