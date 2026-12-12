@@ -326,6 +326,207 @@ button:disabled:hover {
   transform: translateY(-50%) rotate(90deg);
 }
 
+/* Секции */
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section--tinted {
+  background: var(--color-tint);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.section__title {
+  margin-bottom: var(--space-lg);
+}
+
+.section__head .section__title {
+  margin-bottom: var(--space-lg);
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.review {
+  margin: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.review__quote {
+  margin: 0 0 var(--space-md);
+}
+
+.review__author {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.faq {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq__question {
+  padding: var(--space-md) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq__question:hover {
+  color: var(--color-primary);
+}
+
+.faq__answer {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.faq__more {
+  margin-top: var(--space-lg);
+}
+
+/* Заголовок внутренних страниц  */
+
+.page-head {
+  padding-block: var(--space-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-head__title { margin-bottom: var(--space-sm); }
+
+.page-head__lead {
+  max-width: 40em;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: "/";
+  margin-right: var(--space-sm);
+  color: var(--color-muted);
+}
+
+.breadcrumbs__link {
+  color: var(--color-primary);
+}
+
+/* Карточки товаров */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-primary);
+}
+
+.product-card--discount {
+  border-color: var(--color-danger);
+}
+
+.product-card__image {
+  width: 100%;
+  background: var(--color-tint);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: var(--space-md);
+  left: 0;
+  z-index: 2;
+  padding: 3px 14px 3px 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.product-card__badge--discount {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.product-card__badge--new {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.product-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-md);
+}
+
+.product-card__category {
+  margin-bottom: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.product-card__title {
+  margin-bottom: var(--space-sm);
+  font-size: 1.15rem;
+}
+
+.product-card__description {
+  flex: 1;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.product-card__price {
+  margin-bottom: var(--space-md);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.product-card__old-price {
+  margin-left: var(--space-sm);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
 /* Подвал */
 
 .site-footer {

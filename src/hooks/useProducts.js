@@ -1,0 +1,16 @@
+import { useEffect, useState } from 'react';
+import { getProducts } from '../api/productsApi';
+
+export function useProducts() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getProducts().then((data) => {
+      setProducts(data);
+      setLoading(false);
+    });
+  }, []);
+
+  return { products, loading };
+}
