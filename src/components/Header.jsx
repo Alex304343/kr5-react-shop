@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
+import { assetUrl } from '../utils/productUtils';
 
 // Пункты меню
 const links = [
@@ -12,7 +13,7 @@ function Header() {
     <header className="site-header">
       <div className="site-header__inner container">
         <Link className="site-header__logo" to="/">
-          <img className="site-header__logo-mark" src="/images/logo.svg" alt="" width="36" height="21" />
+          <img className="site-header__logo-mark" src={assetUrl('images/logo.svg')} alt="" width="36" height="21" />
           Верстак
         </Link>
         <nav className="site-nav" aria-label="Основная навигация">

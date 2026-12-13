@@ -1,11 +1,11 @@
 import ProductCard from './ProductCard';
 
 // Сетка карточек
-function ProductList({ products }) {
+function ProductList({ products, sizes }) {
   return (
     <div className="card-grid">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard key={product.id} product={product} sizes={sizes} />
       ))}
     </div>
   );

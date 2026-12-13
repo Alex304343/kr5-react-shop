@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
 import { useProducts } from '../hooks/useProducts';
+import { assetUrl } from '../utils/productUtils';
 
 function HomePage() {
   const { products, loading } = useProducts();
@@ -19,7 +20,7 @@ function HomePage() {
           </div>
           <figure className="plan hero__plan">
             <div className="plan__board">
-              <img className="plan__image" src="/images/table-line.svg" alt="Силуэт письменного стола в разрезе чертежа" />
+              <img className="plan__image" src={assetUrl('images/table-line.svg')} alt="Силуэт письменного стола в разрезе чертежа" />
             </div>
           </figure>
         </div>
@@ -33,7 +34,10 @@ function HomePage() {
           </div>
           {loading && <p>Загрузка...</p>}
           {!loading && (
-            <ProductList products={popular} />
+            <ProductList
+              products={popular}
+              sizes="(min-width: 1024px) 33vw, (min-width: 600px) 46vw, 92vw"
+            />
           )}
         </div>
       </section>
