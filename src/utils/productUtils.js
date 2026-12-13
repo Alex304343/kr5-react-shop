@@ -26,3 +26,13 @@ export function imageProps(name, sizes) {
     sizes: sizes,
   };
 }
+
+// Поиск по названию и фильтр по категории
+export function filterProducts(products, search, category) {
+  const query = search.trim().toLowerCase();
+  return products.filter((product) => {
+    const matchesTitle = product.title.toLowerCase().includes(query);
+    const matchesCategory = category === 'all' || product.category === category;
+    return matchesTitle && matchesCategory;
+  });
+}

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
+import { ErrorMessage, Loader } from '../components/Status';
 import { useProducts } from '../hooks/useProducts';
 import { assetUrl } from '../utils/productUtils';
 
 function HomePage() {
-  const { products, loading } = useProducts();
+  const { products, loading, error, reload } = useProducts();
   const popular = products.filter((product) => product.popular);
 
   return (
@@ -32,8 +33,9 @@ function HomePage() {
             <h2 className="section__title" id="popular-title">Популярные столы</h2>
             <Link className="section__link" to="/catalog">Весь каталог</Link>
           </div>
-          {loading && <p>Загрузка...</p>}
-          {!loading && (
+          {loading && <Loader />}
+          {error && <ErrorMessage message={error} onRetry={reload} />}
+          {!loading && !error && (
             <ProductList
               products={popular}
               sizes="(min-width: 1024px) 33vw, (min-width: 600px) 46vw, 92vw"
