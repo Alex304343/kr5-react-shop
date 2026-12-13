@@ -71,8 +71,6 @@ function ProductPage() {
     );
   }
 
-  console.log(product);
-
   const image = imageProps(product.image, '(min-width: 1024px) 55vw, 92vw');
 
   return (

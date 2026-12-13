@@ -20,6 +20,41 @@ body {
   padding-block: 10px;
 }
 
+/* Кнопки */
+.button {
+  min-height: 44px;
+}
+
+.order-form__input,
+.filters__input,
+.filters__select {
+  min-height: 44px;
+  font-size: 1rem; 
+}
+
+.order-form__checkbox {
+  flex-shrink: 0;
+}
+
+/* Группы кнопок */
+.hero__actions,
+.product__actions,
+.order-form__actions {
+  flex-direction: column;
+}
+
+.hero__actions .button,
+.product__actions .button,
+.order-form__actions .button {
+  width: 100%;
+}
+
+/* Hero не больше экрана */
+.plan {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
 /* Фильтры mobile */
 fieldset.filters__group {
   display: flex;
