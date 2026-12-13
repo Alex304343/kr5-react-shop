@@ -36,3 +36,14 @@ export function filterProducts(products, search, category) {
     return matchesTitle && matchesCategory;
   });
 }
+
+// Сортировка. Сортируем копию, исходный массив не меняется.
+export function sortProducts(products, sortType) {
+  const copy = [...products];
+  if (sortType === 'price-asc') {
+    copy.sort((a, b) => a.price - b.price);
+  } else if (sortType === 'price-desc') {
+    copy.sort((a, b) => b.price - a.price);
+  }
+  return copy;
+}

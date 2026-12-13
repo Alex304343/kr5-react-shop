@@ -20,3 +20,14 @@ body {
   padding-block: 10px;
 }
 
+/* Фильтры mobile */
+fieldset.filters__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+}
+
+fieldset.filters__group .filters__legend {
+  width: 100%;
+}
+

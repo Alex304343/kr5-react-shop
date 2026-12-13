@@ -43,6 +43,26 @@ function HomePage() {
           )}
         </div>
       </section>
+
+      <section className="section" id="reviews" aria-labelledby="reviews-title">
+        <div className="container">
+          <h2 className="section__title" id="reviews-title">Отзывы покупателей</h2>
+          <div className="reviews">
+            <figure className="review">
+              <blockquote className="review__quote">Заказали «Тополь» на 180 см, потому что в нашу кухню стандартный не влезал. Привезли и собрали за час.</blockquote>
+              <figcaption className="review__author">Марина, Химки</figcaption>
+            </figure>
+            <figure className="review">
+              <blockquote className="review__quote">Работаю за «Рейкой» уже год. Столешница ровная, пахнет деревом, а не клеем.</blockquote>
+              <figcaption className="review__author">Андрей, Москва</figcaption>
+            </figure>
+            <figure className="review">
+              <blockquote className="review__quote">«Трансформер» в двухкомнатной квартире спасает: в обычные дни стоит у стены, в праздники сидит восемь человек.</blockquote>
+              <figcaption className="review__author">Ольга, Мытищи</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

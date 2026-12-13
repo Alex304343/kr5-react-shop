@@ -1,5 +1,6 @@
-// Панель поиска и фильтра. Значения приходят через props
-function CatalogControls({ search, category, onSearchChange, onCategoryChange }) {
+// Панель поиска, фильтра и сортировки. Сама ничего не хранит
+// значения и обработчики приходят через props из CatalogPage.
+function CatalogControls({ search, category, sort, onSearchChange, onCategoryChange, onSortChange, onReset }) {
   return (
     <aside className="filters" aria-labelledby="filters-title">
       <h2 className="filters__title" id="filters-title">Поиск и фильтры</h2>
@@ -31,6 +32,22 @@ function CatalogControls({ search, category, onSearchChange, onCategoryChange })
             <option value="bar">Барные</option>
           </select>
         </div>
+        <div className="filters__group">
+          <label className="filters__legend" htmlFor="sort-select">Сортировка</label>
+          <select
+            className="filters__select"
+            id="sort-select"
+            value={sort}
+            onChange={(event) => onSortChange(event.target.value)}
+          >
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешёвые</option>
+            <option value="price-desc">Сначала дорогие</option>
+          </select>
+        </div>
+        <button className="button button--secondary filters__button" type="button" onClick={onReset}>
+          Сбросить
+        </button>
       </form>
     </aside>
   );

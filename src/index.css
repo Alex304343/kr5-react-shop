@@ -685,3 +685,12 @@ button:disabled:hover {
   margin-top: var(--space-md);
 }
 
+.product-card__actions {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.product-card--sold-out .product-card__image {
+  opacity: 0.5;
+}
+
