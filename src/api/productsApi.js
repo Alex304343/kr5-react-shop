@@ -8,3 +8,9 @@ export async function getProducts() {
   }
   return response.json();
 }
+
+// Возвращает один товар или null, если такого id нет
+export async function getProductById(productId) {
+  const products = await getProducts();
+  return products.find((product) => product.id === Number(productId)) || null;
+}

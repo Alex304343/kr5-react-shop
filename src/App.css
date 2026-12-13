@@ -31,3 +31,24 @@ fieldset.filters__group .filters__legend {
   width: 100%;
 }
 
+/* Добавлено в КР №5: загрузка, ошибки, наличие, оценка */
+.loader {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.stock {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.stock--out {
+  color: var(--color-danger);
+}
+
+.product__rating {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}

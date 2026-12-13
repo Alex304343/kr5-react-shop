@@ -21,3 +21,52 @@
 npm install
 npm run dev
 ```
+
+## Основные возможности
+
+- каталог товаров (карточки через компонент);
+- поиск по названию, фильтр по категории, сортировка по цене и названию;
+- страница товара по адресу `/catalog/:productId`, сообщение «Товар не найден»;
+- форма заявки с валидацией и имитацией отправки;
+- корзина с количеством, суммой, промокодом и сохранением в `localStorage`;
+- страницы «Доставка» и «Контакты» (форма обратной связи);
+- страница 404;
+- API-слой с загрузкой данных из `public/products.json`.
+
+## Маршруты
+
+| Маршрут | Компонент | Назначение |
+|---|---|---|
+| `/` | HomePage | главная |
+| `/catalog` | CatalogPage | каталог |
+| `/catalog/:productId` | ProductPage | страница товара |
+| `/order` | OrderPage | форма заявки (`?product=3` — сразу выбрать товар) |
+| `/cart` | CartPage | корзина |
+| `/delivery` | DeliveryPage | доставка |
+| `/contacts` | ContactsPage | контакты и форма обратной связи |
+| `*` | NotFoundPage | 404 |
+
+Для проверки: `/`, `/catalog`, `/catalog/1`, `/catalog/999`, `/order`, `/cart`, `/unknown-page`.
+
+## Структура проекта
+
+```
+kr5-react-shop/
+├── public/
+│   ├── images/              картинки из КР4
+│   └── products.json        данные товаров по сути moc бэка
+├── src/
+│   ├── api/productsApi.js   
+│   ├── components/          
+│   ├── context/CartContext.jsx   состояние корзины
+│   ├── hooks/               useProducts (загрузка списка), useForm (логика форм)
+│   ├── pages/               Home, Catalog, Product, Order, Cart, Delivery, Contacts, NotFound
+│   ├── utils/               productUtils.js (фильтр, сортировка, цена), formValidation.js
+│   ├── App.jsx              маршруты
+│   ├── App.css              стили
+│   ├── index.css            основные стили 
+│   └── main.jsx             точка входа
+├── index.html
+├── vite.config.js
+└── package.json
+```

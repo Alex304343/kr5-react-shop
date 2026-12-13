@@ -6,7 +6,7 @@
   --color-muted: #536174;
   --color-primary: #1d3a5f;
   --color-primary-dark: #12263f;
-  --color-accent: #e0a526;
+  --color-accent: #d9a441;
   --color-border: #c9d1cd;
   --color-plan: #142c4a;
 
@@ -580,6 +580,129 @@ button:disabled:hover {
   color: var(--color-muted);
   font-size: 0.95rem;
   font-weight: 400;
+}
+
+/* Страница товара */
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "gallery"
+    "info"
+    "aside";
+  gap: var(--space-lg);
+  align-items: start;
+  padding-block: var(--space-xl);
+}
+
+.product__gallery { grid-area: gallery; }
+.product__info { grid-area: info; }
+.product__aside { grid-area: aside; }
+
+.product__main-image {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.product__thumbs {
+  display: flex;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product__thumbs li { flex: 1; }
+
+.product__thumb {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.product__category {
+  margin-bottom: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.product__price {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.product__price-note {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.product__aside {
+  padding: var(--space-lg);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.product__aside-title { font-size: 1.1rem; }
+
+.product__aside-list {
+  margin: 0 0 var(--space-md);
+  padding-left: 1.2em;
+}
+
+.product__aside-link { font-weight: 600; }
+
+/* Таблицы */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.data-table__caption {
+  padding-bottom: var(--space-sm);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px var(--space-md);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.data-table thead th {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.data-table tbody th {
+  background: var(--color-tint);
+  font-weight: 600;
+}
+
+.data-table tbody tr:hover td {
+  background: #fbf4e3;
+}
+
+.data-table--compare td {
+  text-align: center;
+}
+
+.data-table--compare thead th:not(:first-child) {
+  text-align: center;
 }
 
 /* Подвал */
