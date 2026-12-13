@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import AddToCartButton from './AddToCartButton';
 import { categoryNames, formatPrice, imageProps } from '../utils/productUtils';
 
 const badgeTexts = { hit: 'Хит', discount: 'Скидка', new: 'Новинка' };
@@ -39,6 +40,7 @@ function ProductCard({ product, sizes }) {
         </p>
         <div className="product-card__actions">
           <Link className="button button--secondary" to={'/catalog/' + product.id}>Подробнее</Link>
+          <AddToCartButton product={product} />
         </div>
       </div>
     </article>

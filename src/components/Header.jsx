@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 import { assetUrl } from '../utils/productUtils';
 
 // Пункты меню
@@ -6,9 +7,12 @@ const links = [
   ['/', 'Главная'],
   ['/catalog', 'Каталог'],
   ['/order', 'Заявка'],
+  ['/cart', 'Корзина'],
 ];
 
 function Header() {
+  const { count } = useCart();
+
   return (
     <header className="site-header">
       <div className="site-header__inner container">
@@ -26,6 +30,7 @@ function Header() {
                   className={({ isActive }) => 'site-nav__link' + (isActive ? ' site-nav__link--active' : '')}
                 >
                   {text}
+                  {to === '/cart' && <> <span className="site-nav__count">{count}</span></>}
                 </NavLink>
               </li>
             ))}
