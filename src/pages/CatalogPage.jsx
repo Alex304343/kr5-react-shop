@@ -40,7 +40,7 @@ function CatalogPage() {
     );
   } else {
     content = (
-      <>
+      <> 
         <p className="catalog__count" role="status">Найдено товаров: {result.length}</p>
         <ProductList
           products={result}
