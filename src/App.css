@@ -66,6 +66,55 @@ fieldset.filters__group .filters__legend {
   width: 100%;
 }
 
+/* Таблицы */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table-wrapper:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.data-table--stack,
+.data-table--stack caption,
+.data-table--stack tbody,
+.data-table--stack tr,
+.data-table--stack th,
+.data-table--stack td {
+  display: block;
+}
+
+.data-table--stack tr {
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.data-table--stack th,
+.data-table--stack td {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table--stack tr > :last-child {
+  border-bottom: 0;
+}
+
+.data-table--stack td {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  text-align: right;
+}
+
+.data-table--stack td::before {
+  content: attr(data-label);
+  font-weight: 600;
+  text-align: left;
+}
+
 /* Модальное окно */
 .quick-dialog {
   max-height: 92vh;

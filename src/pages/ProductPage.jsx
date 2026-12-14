@@ -85,6 +85,22 @@ function ProductPage() {
       <div className="product container">
         <section className="product__gallery" aria-label="Фотографии">
           <img className="product__main-image" {...image} alt={product.title} width="400" height="300" />
+          {product.gallery && (
+            <ul className="product__thumbs">
+              {product.gallery.map((photo) => (
+                <li key={photo.image}>
+                  <img
+                    className="product__thumb"
+                    {...imageProps(photo.image, '(min-width: 768px) 25vw, 45vw')}
+                    alt={photo.alt}
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <article className="product__info">
@@ -138,6 +154,37 @@ function ProductPage() {
           </div>
         </div>
       </section>
+
+      {product.plans && (
+        <section className="section section--tinted" aria-labelledby="plans-title">
+          <div className="container container--narrow">
+            <h2 className="section__title" id="plans-title">Комплектации</h2>
+            <div className="table-wrapper" role="region" aria-label={'Сравнение комплектаций: ' + product.title} tabIndex={0}>
+              <table className="data-table data-table--compare data-table--stack data-table--scroll">
+                <caption className="data-table__caption">Сравнение комплектаций: {product.title}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Что входит</th>
+                    {product.plans.columns.map((column) => (
+                      <th scope="col" key={column}>{column}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {product.plans.rows.map(([name, ...values]) => (
+                    <tr key={name}>
+                      <th scope="row">{name}</th>
+                      {values.map((value, index) => (
+                        <td data-label={product.plans.columns[index]} key={index}>{value}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
 
       <QuickOrderDialog key={product.id} open={dialogOpen} onClose={() => setDialogOpen(false)} product={product} />
     </>
