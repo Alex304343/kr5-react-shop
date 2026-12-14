@@ -1,4 +1,4 @@
-// Проверки полей формы. Каждая функция возвращает текст ошибки или '' если всё верно
+// Проверки полей форм. Каждая функция возвращает текст ошибки или '' (если всё верно).
 
 const REQUIRED = 'Заполните это поле.';
 
@@ -33,19 +33,33 @@ export function checkAgree(checked) {
   return checked ? '' : 'Нужно согласие на обработку данных.';
 }
 
+// Убирает из объекта пустые строки, остаются только настоящие ошибки
+function onlyErrors(errors) {
+  const result = {};
+  for (const name in errors) {
+    if (errors[name] !== '') {
+      result[name] = errors[name];
+    }
+  }
+  return result;
+}
+
+// Форма заявки (страница «Заявка»)
 export function validateOrderForm(values) {
-  const checks = {
+  return onlyErrors({
     name: checkName(values.name),
     email: checkEmail(values.email),
     phone: checkPhone(values.phone),
     product: checkSelect(values.product),
     agree: checkAgree(values.agree),
-  };
-  const errors = {};
-  for (const key in checks) {
-    if (checks[key]) {
-      errors[key] = checks[key];
-    }
-  }
-  return errors;
+  });
+}
+
+// Быстрая заявка в окне на странице товара
+export function validateQuickForm(values) {
+  return onlyErrors({
+    name: checkName(values.name),
+    phone: checkPhone(values.phone),
+    agree: checkAgree(values.agree),
+  });
 }

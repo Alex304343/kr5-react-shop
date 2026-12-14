@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi';
 import AddToCartButton from '../components/AddToCartButton';
 import PageHead from '../components/PageHead';
+import QuickOrderDialog from '../components/QuickOrderDialog';
 import { ErrorMessage, Loader } from '../components/Status';
 import { categoryNames, formatPrice, imageProps } from '../utils/productUtils';
 
@@ -11,6 +12,8 @@ function ProductPage() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   // Загружаем товар при открытии страницы и при смене id в адресе
   useEffect(() => {
@@ -33,7 +36,7 @@ function ProductPage() {
     return () => {
       ignore = true;
     };
-  }, [productId]);
+  }, [productId, attempt]);
 
   if (loading) {
     return (
@@ -49,7 +52,7 @@ function ProductPage() {
       <>
         <PageHead crumbs={[{ text: 'Главная', to: '/' }, { text: 'Каталог', to: '/catalog' }, { text: 'Ошибка' }]} />
         <div className="container">
-          <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+          <ErrorMessage message={error} onRetry={() => setAttempt(attempt + 1)} />
         </div>
       </>
     );
@@ -99,6 +102,8 @@ function ProductPage() {
           </p>
           <div className="product__actions">
             <AddToCartButton product={product} />
+            <button className="button" type="button" onClick={() => setDialogOpen(true)}>Быстрая заявка</button>
+            <Link className="button button--secondary" to={'/order?product=' + product.id}>Полная заявка</Link>
             <Link className="button button--secondary" to="/catalog">← В каталог</Link>
           </div>
         </article>
@@ -134,6 +139,7 @@ function ProductPage() {
         </div>
       </section>
 
+      <QuickOrderDialog key={product.id} open={dialogOpen} onClose={() => setDialogOpen(false)} product={product} />
     </>
   );
 }

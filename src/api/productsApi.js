@@ -14,3 +14,9 @@ export async function getProductById(productId) {
   const products = await getProducts();
   return products.find((product) => product.id === Number(productId)) || null;
 }
+
+// Имитация отправки заявки. Позже здесь будет fetch с методом POST.
+export async function sendOrder(data) {
+  await new Promise((resolve) => setTimeout(resolve, 800));
+  return { ok: true, data };
+}

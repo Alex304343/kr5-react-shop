@@ -814,6 +814,59 @@ button:disabled:hover {
   background: var(--color-surface);
 }
 
+/* окно <dialog> */
+
+.quick-dialog {
+  z-index: 200;
+  width: min(460px, 92%);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+
+.quick-dialog::backdrop {
+  background: rgb(18 38 63 / 65%);
+}
+
+.quick-dialog__inner {
+  position: relative;
+  padding: var(--space-lg);
+}
+
+.quick-dialog__title {
+  padding-right: 40px;
+  font-size: 1.4rem;
+}
+
+.quick-dialog__text {
+  color: var(--color-muted);
+}
+
+.quick-dialog__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.quick-dialog__close:hover {
+  background: var(--color-tint);
+}
+
+.quick-dialog__close:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* Подвал */
 
 .site-footer {

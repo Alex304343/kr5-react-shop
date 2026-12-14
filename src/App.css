@@ -66,6 +66,12 @@ fieldset.filters__group .filters__legend {
   width: 100%;
 }
 
+/* Модальное окно */
+.quick-dialog {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
 /* Добавлено в КР №5: загрузка, ошибки, наличие, оценка */
 .loader {
   padding: 2rem 1rem;

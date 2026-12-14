@@ -1,3 +1,5 @@
+import { useSearchParams } from 'react-router-dom';
+import { sendOrder } from '../api/productsApi';
 import { CheckboxField, FormField } from '../components/FormField';
 import PageHead from '../components/PageHead';
 import { useForm } from '../hooks/useForm';
@@ -5,6 +7,8 @@ import { useProducts } from '../hooks/useProducts';
 import { validateOrderForm } from '../utils/formValidation';
 
 function OrderPage() {
+  // Со страницы товара приходим по ссылке /order?product=3
+  const [searchParams] = useSearchParams();
   const { products } = useProducts();
 
   const form = useForm(
@@ -12,13 +16,14 @@ function OrderPage() {
       name: '',
       email: '',
       phone: '',
-      product: '',
+      product: searchParams.get('product') || '',
       comment: '',
       agree: false,
     },
-    validateOrderForm
+    validateOrderForm,
+    sendOrder
   );
-  const { values, errors, sent } = form;
+  const { values, errors, status } = form;
 
   return (
     <>
@@ -96,12 +101,18 @@ function OrderPage() {
               error={errors.agree}
             />
             <div className="order-form__actions">
-              <button className="button" type="submit">Отправить заявку</button>
+              <button className="button" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}
+              </button>
+              <button className="button button--secondary" type="button" onClick={form.reset}>Очистить</button>
             </div>
-            {sent && (
+            {status === 'sent' && (
               <p className="order-form__message" role="status">
-                Спасибо, заявка принята. Ответим на почту в течение рабочего дня.
+                Спасибо, заявка принята. Ответим на почту в течение рабочего дня. Имя в заявке: {form.sentName}.
               </p>
+            )}
+            {status === 'error' && (
+              <p className="order-form__error" role="alert">Не удалось отправить заявку. Попробуйте ещё раз.</p>
             )}
           </form>
         </section>
