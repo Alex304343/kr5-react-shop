@@ -17,11 +17,13 @@ function Layout() {
 
   return (
     <>
+      <a className="skip-link" href="#main">Перейти к содержимому</a>
       <Header />
       <main id="main">
         <Outlet />
       </main>
       <Footer />
+      <a className="to-top" href="#top" aria-label="Наверх">↑</a>
     </>
   );
 }
