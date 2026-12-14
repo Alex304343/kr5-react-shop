@@ -6,10 +6,14 @@ import Footer from './Footer';
 function Layout() {
   const location = useLocation();
 
-  // при переходе на другую страницу прокручиваем вверх
+  // При переходе на другую страницу прокручиваем вверх 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <>

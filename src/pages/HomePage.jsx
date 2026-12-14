@@ -17,6 +17,7 @@ function HomePage() {
             <p className="hero__lead">Обеденные, письменные, журнальные и барные. Массив дуба и ясеня, масляное покрытие, размеры можно изменить на 10 см без доплаты.</p>
             <div className="hero__actions">
               <Link className="button" to="/catalog">Смотреть каталог</Link>
+              <Link className="button button--secondary" to="/#popular">Популярные столы</Link>
             </div>
           </div>
           <figure className="plan hero__plan">
@@ -61,6 +62,25 @@ function HomePage() {
               <figcaption className="review__author">Ольга, Мытищи</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--tinted" id="faq" aria-labelledby="faq-title">
+        <div className="container container--narrow">
+          <h2 className="section__title" id="faq-title">Вопросы и ответы</h2>
+          <details className="faq">
+            <summary className="faq__question">Сколько делается стол?</summary>
+            <p className="faq__answer">Стандартные модели: от 7 до 14 дней. Если меняем размеры, срок остаётся тем же.</p>
+          </details>
+          <details className="faq">
+            <summary className="faq__question">Можно выбрать цвет масла?</summary>
+            <p className="faq__answer">Да. Доступны прозрачное, светлый дуб и орех. Образцы покажем в мастерской или пришлём по почте.</p>
+          </details>
+          <details className="faq">
+            <summary className="faq__question">Как оплатить заказ?</summary>
+            <p className="faq__answer">Предоплата 30% после согласования размеров, остальное при получении. Принимаем карты и переводы.</p>
+          </details>
+          <p className="faq__more">Не нашли ответ? <Link to="/contacts">Напишите нам</Link> или <Link to="/order">оставьте заявку</Link>.</p>
         </div>
       </section>
     </>

@@ -5,6 +5,9 @@ import CatalogPage from './pages/CatalogPage';
 import ProductPage from './pages/ProductPage';
 import OrderPage from './pages/OrderPage';
 import CartPage from './pages/CartPage';
+import DeliveryPage from './pages/DeliveryPage';
+import ContactsPage from './pages/ContactsPage';
+import NotFoundPage from './pages/NotFoundPage';
 import './App.css';
 
 function App() {
@@ -16,7 +19,9 @@ function App() {
         <Route path="/catalog/:productId" element={<ProductPage />} />
         <Route path="/order" element={<OrderPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path="*" element={<h1>404</h1>} />
+        <Route path="/delivery" element={<DeliveryPage />} />
+        <Route path="/contacts" element={<ContactsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

@@ -8,6 +8,8 @@ const links = [
   ['/catalog', 'Каталог'],
   ['/order', 'Заявка'],
   ['/cart', 'Корзина'],
+  ['/delivery', 'Доставка'],
+  ['/contacts', 'Контакты'],
 ];
 
 function Header() {

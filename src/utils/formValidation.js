@@ -17,9 +17,9 @@ export function checkEmail(value) {
 }
 
 // Телефон: считаем только цифры, нужно от 10 до 11
-export function checkPhone(value) {
+export function checkPhone(value, isRequired = true) {
   const text = value.trim();
-  if (text === '') return REQUIRED;
+  if (text === '') return isRequired ? REQUIRED : '';
   const digits = text.replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 11) return 'Введите телефон: от 10 до 11 цифр.';
   return '';
@@ -27,6 +27,10 @@ export function checkPhone(value) {
 
 export function checkSelect(value) {
   return value === '' ? 'Выберите вариант из списка.' : '';
+}
+
+export function checkRequired(value) {
+  return value.trim() === '' ? REQUIRED : '';
 }
 
 export function checkAgree(checked) {
@@ -51,6 +55,18 @@ export function validateOrderForm(values) {
     email: checkEmail(values.email),
     phone: checkPhone(values.phone),
     product: checkSelect(values.product),
+    agree: checkAgree(values.agree),
+  });
+}
+
+// Форма обратной связи (страница «Контакты»)
+export function validateContactForm(values) {
+  return onlyErrors({
+    name: checkName(values.name),
+    email: checkEmail(values.email),
+    phone: checkPhone(values.phone, false),
+    topic: checkSelect(values.topic),
+    comment: checkRequired(values.comment),
     agree: checkAgree(values.agree),
   });
 }

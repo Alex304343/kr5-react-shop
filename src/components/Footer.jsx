@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function Footer() {
   return (
     <footer className="site-footer" id="contacts">
@@ -9,9 +11,9 @@ function Footer() {
         <nav className="site-footer__col" aria-labelledby="footer-links">
           <h2 className="site-footer__title" id="footer-links">На главной</h2>
           <ul className="site-footer__list">
-            <li><a className="site-footer__link" href="/#popular">Популярные столы</a></li>
-            <li><a className="site-footer__link" href="/#reviews">Отзывы</a></li>
-            <li><a className="site-footer__link" href="/#faq">Вопросы и ответы</a></li>
+            <li><Link className="site-footer__link" to="/#popular">Популярные столы</Link></li>
+            <li><Link className="site-footer__link" to="/#reviews">Отзывы</Link></li>
+            <li><Link className="site-footer__link" to="/#faq">Вопросы и ответы</Link></li>
           </ul>
         </nav>
         <section className="site-footer__col" aria-labelledby="footer-contacts">
