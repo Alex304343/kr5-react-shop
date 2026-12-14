@@ -7,6 +7,9 @@ export const categoryNames = {
   bar: 'Барные',
 };
 
+// Промокоды: код -> скидка в процентах
+export const promoCodes = { STOL10: 10, DUB5: 5 };
+
 // 14900 -> «14 900 ₽»
 export function formatPrice(price) {
   return price.toLocaleString('ru-RU') + ' ₽';
@@ -44,6 +47,8 @@ export function sortProducts(products, sortType) {
     copy.sort((a, b) => a.price - b.price);
   } else if (sortType === 'price-desc') {
     copy.sort((a, b) => b.price - a.price);
+  } else if (sortType === 'title') {
+    copy.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
   }
   return copy;
 }

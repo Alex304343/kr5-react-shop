@@ -1015,8 +1015,31 @@ button:disabled:hover {
   font-weight: 700;
 }
 
+.promo {
+  margin-block: var(--space-lg);
+}
+
+.promo__row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.promo__message {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-success);
+  font-size: 0.9rem;
+}
+
+.promo__message--error {
+  color: var(--color-danger);
+}
+
 .cart-summary__actions {
   display: grid;
   gap: var(--space-sm);
 }
 
+.promo__row .order-form__input {
+  flex: 1;
+  min-width: 0;
+}

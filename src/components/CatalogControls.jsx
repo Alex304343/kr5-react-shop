@@ -43,6 +43,7 @@ function CatalogControls({ search, category, sort, onSearchChange, onCategoryCha
             <option value="default">По умолчанию</option>
             <option value="price-asc">Сначала дешёвые</option>
             <option value="price-desc">Сначала дорогие</option>
+            <option value="title">По названию (А–Я)</option>
           </select>
         </div>
         <button className="button button--secondary filters__button" type="button" onClick={onReset}>
